@@ -1,4 +1,4 @@
-import { eachDayOfInterval, endOfWeek, startOfWeek, format } from "date-fns"
+import { eachDayOfInterval, endOfWeek, startOfWeek, format, isFuture } from "date-fns"
 import Button from "./Button"
 
 export default function HabitList() {
@@ -38,7 +38,7 @@ function HabitItem({ habit }: HabitItemProps) {
 
     <div className="flex gap-1.5">
       {visibleDates.map(date => (
-        <Button key={date.toISOString()}>
+        <Button key={date.toISOString()} disabled={isFuture(date)}>
           <span className="font-medium">{format(date, "EEE")}</span>
           <span>{format(date, "d")}</span>
         </Button>
