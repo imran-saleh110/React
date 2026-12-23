@@ -1,11 +1,13 @@
 import { eachDayOfInterval, endOfWeek, startOfWeek, format, isFuture } from "date-fns"
 import Button from "./Button"
 
-export default function HabitList() {
-  const habits = [
-    {id: 1, name: "Reading"},
-  ]
+export type Habit = { id: string, name: string }
 
+type HabitListProps = {
+  habits: Habit[]
+}
+
+export function HabitList({ habits }: HabitListProps) {
   if (habits.length === 0) {
     return <p className="text-center text-zinc-500 py-12">No habits yet. Add one to get started!</p>
   }
@@ -18,7 +20,7 @@ export default function HabitList() {
 }
 
 type HabitItemProps = {
-  habit: {id: number, name: string},
+  habit: Habit,
 }
 
 function HabitItem({ habit }: HabitItemProps) {
