@@ -5,29 +5,32 @@ export type Habit = { id: string, name: string }
 
 type HabitListProps = {
   habits: Habit[]
+  deleteHabit: (id: string) => void
 }
 
-export function HabitList({ habits }: HabitListProps) {
+export function HabitList({ habits, deleteHabit }: HabitListProps) {
   if (habits.length === 0) {
     return <p className="text-center text-zinc-500 py-12">No habits yet. Add one to get started!</p>
   }
 
   return <div className="flex flex-col gap-3">
     {habits.map(habit => (
-      <HabitItem key={habit.id} habit={habit} />
+      <HabitItem deleteHabit={deleteHabit} key={habit.id} habit={habit} />
     ))}
   </div>
 }
 
 type HabitItemProps = {
   habit: Habit,
+  deleteHabit: (id: string) => void
 }
 
-function HabitItem({ habit }: HabitItemProps) {
+function HabitItem({ habit, deleteHabit }: HabitItemProps) {
   const visibleDates = eachDayOfInterval({
     start: startOfWeek(new Date(), { weekStartsOn: 1 }),
     end: endOfWeek(new Date(), { weekStartsOn: 1 })
   })
+
 
   return <div className="rounded-xl bg-zinc-800 p-4 flex flex-col gap-3">
     <div className="flex items-center justify-between">
@@ -35,7 +38,7 @@ function HabitItem({ habit }: HabitItemProps) {
         <span className="font-medium">{habit.name}</span>
         <span className="text-sm text-amber-400">🔥 3</span>
       </div>
-      <Button variant="ghost-destructive" className="text-sm">Delete</Button>
+      <Button onClick={() => deleteHabit(habit.id)} variant="ghost-destructive" className="text-sm">Delete</Button>
     </div>
 
     <div className="flex gap-1.5">
