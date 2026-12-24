@@ -1,6 +1,11 @@
 import type { ComponentProps } from "react"
 import { twMerge } from "tailwind-merge"
 
+//
+// Advanced props
+// ComponentProps<"button"> adds all props from native html button to our
+// custom Component. 
+//
 type ButtonProps = {
   variant?: "primary" | "secondary" | "ghost-destructive"
 } & ComponentProps<"button">
@@ -8,8 +13,8 @@ type ButtonProps = {
 export default function Button({ variant = "primary", className, ...props }: ButtonProps) {
   return (
     <button
-      {...props}
-      className={twMerge(
+      {...props}    // disabled={props.disabled} children={props.children} ...
+      className={twMerge(          // used to merge tailwind classes and override them
         "transition-colors rounded px-2 py-1 disabled:opacity-30 disabled:cursor-not-allowed",
         getVariantStyles(variant),
         className

@@ -13,6 +13,10 @@ export function HabitList({ habits, deleteHabit }: HabitListProps) {
     return <p className="text-center text-zinc-500 py-12">No habits yet. Add one to get started!</p>
   }
 
+  //
+  // whenever we want to display all elements of an array in react
+  // we have to convert it to react format by mapping with a unique key.
+  //
   return <div className="flex flex-col gap-3">
     {habits.map(habit => (
       <HabitItem deleteHabit={deleteHabit} key={habit.id} habit={habit} />
